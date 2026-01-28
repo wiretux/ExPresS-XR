@@ -27,7 +27,7 @@ namespace ExPresSXR.Interaction
         /// The current instance of the putBackPrefab. Can not be changed via the editor.
         /// </summary>
         [SerializeField]
-        private GameObject _putBackInstance;
+        protected GameObject _putBackInstance;
         public GameObject putBackObjectInstance
         {
             get => _putBackInstance;
@@ -247,7 +247,7 @@ namespace ExPresSXR.Interaction
         /// <returns>If the interactable can select.</returns>
         public override bool CanSelect(IXRSelectInteractable interactable) => IsObjectMatch(interactable) && base.CanSelect(interactable);
 
-        private void StartPutBackTimer(SelectExitEventArgs args)
+        protected void StartPutBackTimer(SelectExitEventArgs args)
         {
             if (_putBackPrefab == null || _putBackInteractable == null || args.interactorObject == (IXRSelectInteractor)this)
             {
@@ -272,7 +272,7 @@ namespace ExPresSXR.Interaction
             }
         }
 
-        private void ResetPutBackTimer(SelectEnterEventArgs args)
+        protected void ResetPutBackTimer(SelectEnterEventArgs args)
         {
             if (putBackCoroutine != null)
             {
@@ -302,7 +302,7 @@ namespace ExPresSXR.Interaction
         /// Updates the `putBackPrefab` by destroying and creating instances, adding/removing listeners and de-/selecting the interactable. 
         /// Will be automatically called when setting `putBackPrefab`.
         /// </summary>
-        public void UpdatePutBackObject()
+        public virtual void UpdatePutBackObject()
         {
             if (!ValidatePutBackPrefab())
             {

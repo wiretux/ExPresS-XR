@@ -75,13 +75,13 @@ namespace ExPresSXR.Interaction
         /// The maximum y-coordinate (local transform) for the button's press anchor (= button's "up"-position)
         /// </summary>
         [SerializeField]
-        private float _yMin = 0.019f;
+        protected float _yMin = 0.019f;
 
         /// <summary>
         /// The minimum y-coordinate (local transform) for the button's press anchor (= button's "down"-position)
         /// </summary>
         [SerializeField]
-        private float _yMax = 0.029f;
+        protected float _yMax = 0.029f;
 
         /// <summary>
         /// The Size of the box collider component of the `pushAnchor` that determines the area in which presses are detected. It should wrap around the objects in the `pushAnchor`.
@@ -122,7 +122,7 @@ namespace ExPresSXR.Interaction
         /// <summary>
         /// If the button is currently considered pressed (or toggled down).
         /// </summary>
-        private bool _pressed = false;
+        protected bool _pressed = false;
         public bool pressed
         {
             get => _pressed;
@@ -330,7 +330,7 @@ namespace ExPresSXR.Interaction
             return localPosition.y;
         }
 
-        private void SetYPosition(float position)
+        protected void SetYPosition(float position)
         {
             Vector3 newPosition = pushAnchor.localPosition;
             newPosition.y = Mathf.Clamp(position, _yMin, _yMax);

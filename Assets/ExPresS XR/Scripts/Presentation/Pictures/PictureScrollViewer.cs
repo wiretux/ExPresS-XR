@@ -120,7 +120,7 @@ namespace ExPresSXR.Presentation.Pictures
         /// </summary>
         [SerializeField]
         [Tooltip("If true, enabled will automatically scroll right. If AutoScrollLeft is also enabled, scrolling will be stopped.")]
-        private bool _autoScrollRight;
+        protected bool _autoScrollRight;
         public bool AutoScrollRight
         {
             get => _autoScrollRight;
@@ -136,7 +136,7 @@ namespace ExPresSXR.Presentation.Pictures
         /// </summary>
         [SerializeField]
         [Tooltip("If true, enabled will automatically scroll left. If AutoScrollRight is also enabled, scrolling will be stopped.")]
-        private bool _autoScrollLeft;
+        protected bool _autoScrollLeft;
         public bool AutoScrollLeft
         {
             get => _autoScrollLeft;
@@ -200,7 +200,7 @@ namespace ExPresSXR.Presentation.Pictures
         [SerializeField]
         [ReadonlyInInspector]
         [Range(0.0f, 1.0f)]
-        private float _scrollValue;
+        protected float _scrollValue;
 
 
         // Events
@@ -247,7 +247,7 @@ namespace ExPresSXR.Presentation.Pictures
         private float _currentSnappedValue;
 
 
-        private void Start()
+        protected void Start()
         {
             if (_slider != null)
             {
@@ -267,7 +267,7 @@ namespace ExPresSXR.Presentation.Pictures
         }
 
 
-        private void Update()
+        protected virtual void Update()
         {
             float scrollDir = (AutoScrollRight ? 1 : 0) - (AutoScrollLeft ? 1 : 0);
 
@@ -321,7 +321,7 @@ namespace ExPresSXR.Presentation.Pictures
         /// </summary>
         /// <param name="value">Value to be set.</param>
         /// <param name="controlSlider">If true, will also attempt to update the sliders position.</param>
-        public void ChangeScrollValue(float value, bool controlSlider = true)
+        public virtual void ChangeScrollValue(float value, bool controlSlider = true)
         {
             _scrollValue = Mathf.Clamp01(value);
             float nextSnappedValue = RuntimeUtils.GetValue01Stepped(_scrollValue, NumPictures - 1);

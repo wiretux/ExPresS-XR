@@ -9,7 +9,7 @@ namespace ExPresSXR.Misc
         public float speed = 10.0f;
         public bool paused;
 
-        private void Update()
+        protected virtual void Update()
         {
             if (!paused)
             {

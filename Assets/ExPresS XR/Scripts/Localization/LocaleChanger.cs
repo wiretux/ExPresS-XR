@@ -76,6 +76,14 @@ namespace ExPresSXR.Localization
         }
 
         /// <summary>
+        /// Sets the locale in submenus.
+        /// </summary>
+        void OnEnable()
+        {
+            SetLocale(_currentLocaleIdx);
+        }
+
+        /// <summary>
         /// Circles the locale by 1 either forward or backwards by increasing the locale index.
         /// The function handles rotation over the bounds of the array by starting at the other site.
         /// The order is determined by the order of enabled locales.

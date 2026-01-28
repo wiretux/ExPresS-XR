@@ -408,7 +408,7 @@ namespace ExPresSXR.Presentation
         private Coroutine showInfoCoroutine;
 
 
-        private void Awake()
+        protected virtual void Awake()
         {
             if (_uiShowInfoButton != null)
             {
@@ -452,7 +452,7 @@ namespace ExPresSXR.Presentation
         }
 
 
-        private void DisplayInfoContents(bool display)
+        public virtual void DisplayInfoContents(bool display)
         {
             bool showText = display && (_infoText != null && _infoText != "");
             bool showVideo = display && (_infoVideoClip != null && _infoVideoPlayer != null);
@@ -522,7 +522,7 @@ namespace ExPresSXR.Presentation
             }
         }
 
-        private void OnUiShowInfoButtonPressed()
+        protected void OnUiShowInfoButtonPressed()
         {
             if (toggleInfo)
             {
@@ -543,7 +543,7 @@ namespace ExPresSXR.Presentation
             }
         }
 
-        private void OnWorldShowInfoButtonPressed()
+        protected void OnWorldShowInfoButtonPressed()
         {
             if (!infoActive)
             {
@@ -569,7 +569,7 @@ namespace ExPresSXR.Presentation
         }
 
 
-        private IEnumerator ShowInfoCoroutine()
+        protected virtual IEnumerator ShowInfoCoroutine()
         {
             ShowInfo();
             yield return new WaitForSeconds(GetInfoActivationDuration());

@@ -39,7 +39,7 @@ namespace ExPresSXR.Rig
         private Animator _animator;
 
 
-        private void Update()
+        protected virtual void Update()
         {
             // Debug.Log(currentDevice.isValid);
             if (!currentDevice.isValid)

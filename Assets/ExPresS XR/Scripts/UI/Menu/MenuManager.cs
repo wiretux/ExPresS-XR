@@ -18,10 +18,10 @@ namespace ExPresSXR.UI.Menu
         /// </summary>
         [Tooltip("Menu that is shown initially.")]
         [SerializeField]
-        private Transform _startMenu;
+        protected Transform _startMenu;
 
 
-        private void Start()
+        protected virtual void Start()
         {
             ActivateStartMenu();
         }
