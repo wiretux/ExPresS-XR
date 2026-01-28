@@ -21,3 +21,4 @@ EditorBuildSettings:
     com.unity.localization.settings: {fileID: 11400000, guid: 68eea43f94c1cbc41b0af810e126fa93, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: ee9d52ffb1100eb43a05405da92fcb79, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 8ec32fdabe7fe714e920d202dbe72ab6, type: 2}
+    xr.sdk.mock-hmd.settings: {fileID: 11400000, guid: d2f245a1bd1ffb1e39c7fd3cd150bae1, type: 2}
