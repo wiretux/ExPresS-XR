@@ -103,6 +103,13 @@ namespace ExPresSXR.Interaction
             }
         }
 
+         /// <summary>
+        /// Duration for which a repress is prevented. Set to zero to ignore.
+        /// </summary>
+        [Tooltip("Duration for which a repress is prevented. Set to zero to ignore.")]
+        [SerializeField]
+        protected float _repressTimeout = 2f;
+
         /// <summary>
         /// If enabled requires interactions through an XRDirectInteractor.
         /// If disabled other Interactors like RayInteractors can push the button too.
@@ -130,6 +137,8 @@ namespace ExPresSXR.Interaction
 
 
         private float _previousHandHeight = 0.0f;
+        protected float _lastTimePressed;
+        protected float _lastTimeReleased;
         private XRBaseInteractor _hoverInteractor = null;
 
         // Is true when the button is in toggle mode is being toggled up
@@ -349,15 +358,19 @@ namespace ExPresSXR.Interaction
         private void CheckRegularPress()
         {
             bool isDown = IsInDownPosition();
+            float timeSinceLastPress = Time.time - _lastTimePressed;
+            float timeSinceLastRelease = Time.time - _lastTimeReleased;
 
-            if (isDown && !pressed)
+            if (isDown && !pressed && timeSinceLastPress >= _repressTimeout)
             {
                 _pressed = true;
+                _lastTimePressed = Time.time;
                 OnPressed.Invoke();
             }
-            else if (!isDown && pressed)
+            else if (!isDown && pressed && timeSinceLastRelease >= _repressTimeout)
             {
                 _pressed = false;
+                _lastTimeReleased = Time.time;
                 OnReleased.Invoke();
             }
         }
@@ -370,16 +383,21 @@ namespace ExPresSXR.Interaction
                 return;
             }
 
-            if (!pressed)
+            float timeSinceLastPress = Time.time - _lastTimePressed;
+            float timeSinceLastRelease = Time.time - _lastTimeReleased;
+
+            if (!pressed && timeSinceLastPress >= _repressTimeout)
             {
                 _pressed = true;
                 SetYPosition(_yMin);
+                _lastTimePressed = Time.time;
                 OnTogglePressed.Invoke();
                 PlayToggledDownSound();
             }
-            else if (pressed)
+            else if (pressed && timeSinceLastRelease >= _repressTimeout)
             {
                 _pressed = false;
+                 _lastTimeReleased = Time.time;
                 OnToggleReleased.Invoke();
                 PlayToggledUpSound();
             }
