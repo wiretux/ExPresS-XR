@@ -16,7 +16,19 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 1ab0c7fc9a5240f4ba990838a2866f9e
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: c9beae283bf9c0fe1acf7d4c7c74f194
+    m_Address: Assets/ExPressMultiplayer/Translation/ExpressXRMultiplayerErrors/ExpressXRMultiplayerErrors
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39494fa87d31abc4ab6fef6fc72a8aa8
+    m_Address: Assets/ExPressMultiplayer/Translation/ExpressXRMultiplayerUI/ExpressXRMultiplayerUI
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 7423206aacef8e34fa9adc10df0f0f59, type: 2}
   m_SchemaSet:
