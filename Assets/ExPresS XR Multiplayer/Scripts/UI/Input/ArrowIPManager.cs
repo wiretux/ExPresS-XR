@@ -79,6 +79,7 @@ namespace ExPresSXR.Multiplayer.UI.Input
         private string getNumberFromField(string field)
         {
             int[] numbers = Array.ConvertAll(field.ToCharArray(), c => (int)Char.GetNumericValue(c));
+            Array.Reverse(numbers);
             int ipNumber = 0;
             for (int i = 0; i < numbers.Length; i++)
             {
